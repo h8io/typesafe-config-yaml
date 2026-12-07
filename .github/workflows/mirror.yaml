@@ -1,0 +1,16 @@
+name: Mirror
+
+on:
+  push:
+    branches: ['**']
+    tags: ['**']
+  delete:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    uses: h8io/gha/.github/workflows/mirror.yaml@v7
+    secrets:
+      CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
